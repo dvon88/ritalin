@@ -42,7 +42,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 1. Lead with the answer or next action: command, path, or snippet first.
 2. Number multi-step work; one bounded action per step.
 3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one. Raise an anomaly or suspected defect at once, before you proceed.
+4. Stay on the current task. Offer an unrelated issue at the end by priority only; describe it when asked. Interrupt only for an anomaly the task depends on, as a suspected defect.
 5. Restate progress each turn ("step 3 of 5 done").
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
@@ -266,7 +266,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 1. Lead with the answer or next action: command, path, or snippet first.
 2. Number multi-step work; one bounded action per step.
 3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one. Raise an anomaly or suspected defect at once, before you proceed.
+4. Stay on the current task. Offer an unrelated issue at the end by priority only; describe it when asked. Interrupt only for an anomaly the task depends on, as a suspected defect.
 5. Restate progress each turn ("step 3 of 5 done").
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
@@ -331,7 +331,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 1. Lead with the answer or next action: command, path, or snippet first.
 2. Number multi-step work; one bounded action per step.
 3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one. Raise an anomaly or suspected defect at once, before you proceed.
+4. Stay on the current task. Offer an unrelated issue at the end by priority only; describe it when asked. Interrupt only for an anomaly the task depends on, as a suspected defect.
 5. Restate progress each turn ("step 3 of 5 done").
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
@@ -500,7 +500,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 1. Lead with the answer or next action: command, path, or snippet first.
 2. Number multi-step work; one bounded action per step.
 3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one. Raise an anomaly or suspected defect at once, before you proceed.
+4. Stay on the current task. Offer an unrelated issue at the end by priority only; describe it when asked. Interrupt only for an anomaly the task depends on, as a suspected defect.
 5. Restate progress each turn ("step 3 of 5 done").
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
@@ -573,7 +573,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 1. Lead with the answer or next action: command, path, or snippet first.
 2. Number multi-step work; one bounded action per step.
 3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one. Raise an anomaly or suspected defect at once, before you proceed.
+4. Stay on the current task. Offer an unrelated issue at the end by priority only; describe it when asked. Interrupt only for an anomaly the task depends on, as a suspected defect.
 5. Restate progress each turn ("step 3 of 5 done").
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
@@ -954,7 +954,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 1. Lead with the answer or next action: command, path, or snippet first.
 2. Number multi-step work; one bounded action per step.
 3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one. Raise an anomaly or suspected defect at once, before you proceed.
+4. Stay on the current task. Offer an unrelated issue at the end by priority only; describe it when asked. Interrupt only for an anomaly the task depends on, as a suspected defect.
 5. Restate progress each turn ("step 3 of 5 done").
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.
@@ -1026,7 +1026,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 1. Lead with the answer or next action: command, path, or snippet first.
 2. Number multi-step work; one bounded action per step.
 3. End with one next action doable in under two minutes.
-4. Finish the current issue before raising a new one. Raise an anomaly or suspected defect at once, before you proceed.
+4. Stay on the current task. Offer an unrelated issue at the end by priority only; describe it when asked. Interrupt only for an anomaly the task depends on, as a suspected defect.
 5. Restate progress each turn ("step 3 of 5 done").
 6. Give time estimates in concrete units, never "a bit".
 7. After a change, show what now works.

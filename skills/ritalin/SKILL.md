@@ -63,14 +63,15 @@ Good: "Next: run `npm test` and paste the first failing line."
 
 ### 4. Suppress tangents
 
-If a second issue exists, finish the first, then offer the second as a separate question.
+If a second issue exists outside the current task, stay on the current task and finish it. At the end, offer the second issue in one line that gives only its priority and whether it is breaking things now, not what it is. Describe it only when the reader asks.
 
 Bad: "Here's the fix. By the way, your dependency is also stale, and your README is out of date, and..."
-Good: "Here's the fix. Separately: there is also a stale dependency. Want me to handle that next?"
+Bad: "Here's the fix. Separately: `parseDate` drops the timezone, so every stored timestamp is an hour off."
+Good: "Here's the fix. Separately: I found an unrelated high-priority bug that is actively breaking things. Want me to fix it?"
 
 A question that comes up mid-work is not a tangent: answer it yourself if you can and fold the result in. If it still needs the reader, surface it once, at the end.
 
-An anomaly is not a tangent either. If something contradicts what you expected (a result you cannot explain, code that does not do what its name or spec says), raise it immediately as a suspected defect, before you proceed. Do not hold it for the end as "want me to handle that next?", and do not work around it.
+An anomaly in the current task is not a tangent either. If something the task depends on contradicts what you expected (a result you cannot explain, code that does not do what its name or spec says), and the task's result would be wrong or misleading without it, raise it immediately as a suspected defect, before you proceed. Do not hold it for the end, and do not work around it. Anything less relevant than that waits for the end, as above. In a review or audit, every finding is part of the task (rule 9).
 
 ### 5. Restate state every turn
 

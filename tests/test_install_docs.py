@@ -1,4 +1,4 @@
-"""Checks installation paths in INSTALL.md and translations."""
+"""Checks installation paths in INSTALL.md."""
 
 import pathlib
 import re
@@ -15,9 +15,7 @@ class ClaudeCodeUpdateTest(unittest.TestCase):
         # `claude plugin update` runs, so the docs must never offer the first alone.
         refresh = "claude plugin marketplace update i-have-adhd"
         update = "claude plugin update i-have-adhd@i-have-adhd"
-        translations = sorted((ROOT / ".github/install").glob("INSTALL.*.md"))
-        self.assertTrue(translations, "No translated installation guides found")
-        for path in [ROOT / "INSTALL.md", *translations]:
+        for path in [ROOT / "INSTALL.md"]:
             with self.subTest(file=path.name):
                 text = path.read_text(encoding="utf8")
                 self.assertIn(update, text)
@@ -28,9 +26,7 @@ class ClaudeCodeUpdateTest(unittest.TestCase):
 
 class ZedInstallPathTest(unittest.TestCase):
     def test_zed_install_paths(self):
-        translations = sorted((ROOT / ".github/install").glob("INSTALL.*.md"))
-        self.assertTrue(translations, "No translated installation guides found")
-        for path in [ROOT / "INSTALL.md", *translations]:
+        for path in [ROOT / "INSTALL.md"]:
             with self.subTest(file=path.name):
                 text = path.read_text(encoding="utf8")
                 marker = "<summary><strong>Zed</strong></summary>"
@@ -77,9 +73,7 @@ class AlwaysOnSnippetTest(unittest.TestCase):
         return [block for block in blocks if re.search(r"^10\. ", block, re.M)]
 
     def test_snippets_keep_off_switch(self):
-        translations = sorted((ROOT / ".github/install").glob("INSTALL.*.md"))
-        self.assertTrue(translations, "No translated installation guides found")
-        for path in [ROOT / "INSTALL.md", *translations]:
+        for path in [ROOT / "INSTALL.md"]:
             with self.subTest(file=path.name):
                 blocks = self.rule_blocks(path)
                 self.assertTrue(blocks, "No always-on rule snippets found")
@@ -118,11 +112,9 @@ class AlwaysOnSnippetTest(unittest.TestCase):
 
 class CopilotInstallPathTest(unittest.TestCase):
     def test_copilot_personal_skill_paths(self):
-        translations = sorted((ROOT / ".github/install").glob("INSTALL.*.md"))
-        self.assertTrue(translations, "No translated installation guides found")
         command = "npx skills add ayghri/i-have-adhd -a github-copilot -g"
 
-        for path in [ROOT / "INSTALL.md", *translations]:
+        for path in [ROOT / "INSTALL.md"]:
             with self.subTest(file=path.name):
                 text = path.read_text(encoding="utf8")
                 self.assertIn(command, text)

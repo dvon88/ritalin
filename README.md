@@ -1,39 +1,24 @@
 <p align="center">
-  <img src="./logo.png" alt="i-have-adhd" width="140" />
+  <img src="./logo.png" alt="ritalin" width="140" />
 </p>
 <p align="center">
   <strong align="center">ADHD-friendly outputs. No ADHD diagnosis needed!</strong>
 </p>
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ayghri/i-have-adhd?style=flat" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/dvon88/ritalin?style=flat" alt="License"></a>
 </p>
 
-<p align="center">
-  <strong title="English" aria-label="English">🇬🇧</strong> ·
-  <a href=".github/readme/README.zh-CN.md" title="简体中文" aria-label="简体中文">🇨🇳</a> ·
-  <a href=".github/readme/README.es.md" title="Español" aria-label="Español">🇪🇸</a> ·
-  <a href=".github/readme/README.ar.md" title="العربية" aria-label="العربية">🇸🇦</a> ·
-  <a href=".github/readme/README.fr.md" title="Français" aria-label="Français">🇫🇷</a> ·
-  <a href=".github/readme/README.pt-BR.md" title="Português (Brasil)" aria-label="Português (Brasil)">🇧🇷</a> ·
-  <a href=".github/readme/README.ru.md" title="Русский" aria-label="Русский">🇷🇺</a> ·
-  <a href=".github/readme/README.id.md" title="Bahasa Indonesia" aria-label="Bahasa Indonesia">🇮🇩</a> ·
-  <a href=".github/readme/README.de.md" title="Deutsch" aria-label="Deutsch">🇩🇪</a> ·
-  <a href=".github/readme/README.ja.md" title="日本語" aria-label="日本語">🇯🇵</a> ·
-  <a href=".github/readme/README.fa.md" title="فارسی" aria-label="فارسی">🇮🇷</a> ·
-  <a href=".github/readme/README.tr.md" title="Türkçe" aria-label="Türkçe">🇹🇷</a> ·
-  <a href=".github/readme/README.vi.md" title="Tiếng Việt" aria-label="Tiếng Việt">🇻🇳</a> ·
-  <a href=".github/readme/README.ko.md" title="한국어" aria-label="한국어">🇰🇷</a> ·
-  <a href=".github/readme/README.th.md" title="ภาษาไทย" aria-label="ภาษาไทย">🇹🇭</a> ·
-  <a href=".github/readme/README.my.md" title="မြန်မာ" aria-label="မြန်မာ">🇲🇲</a>
-</p>
-
+A fork of [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), renamed to `ritalin` so it can be
+installed next to the original. It changes four rules: 4 (stay on task; interrupt only for an anomaly in the
+current task), 8 (no cause without evidence), 9 (findings are never capped) and 10. It
+never overrides an opening, closing or voice that other instructions require.
 
 ## Install
 
 Copy/paste into your CLI prompt:
 
 ```text
-Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd, refer to the repo's AGENTS.md for instructions.
+Install the ritalin skill/plugin from https://github.com/dvon88/ritalin, refer to the repo's AGENTS.md for instructions.
 ```
 
 Or 🔗 [check the installation instructions](INSTALL.md).
@@ -75,7 +60,7 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 
 ## The rules
 
-10 rules. Full text in [SKILL.md](./skills/i-have-adhd/SKILL.md).
+10 rules. Full text in [SKILL.md](./skills/ritalin/SKILL.md).
 
 1. Lead with the next action.
 2. Number multi-step tasks.
@@ -90,16 +75,16 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 
 ## Tune it
 
-Fork, edit `skills/i-have-adhd/SKILL.md`, then swap your copy in:
+Fork, edit `skills/ritalin/SKILL.md`, then swap your copy in:
 
 ```bash
-claude plugin uninstall i-have-adhd            # drop the upstream copy first:
-claude plugin marketplace remove i-have-adhd   # fork and upstream share both names
-claude plugin marketplace add <your-username>/i-have-adhd
-claude plugin install i-have-adhd@i-have-adhd
+claude plugin uninstall ritalin            # drop the upstream copy first:
+claude plugin marketplace remove ritalin   # fork and upstream share both names
+claude plugin marketplace add <your-username>/ritalin
+claude plugin install ritalin@ritalin
 ```
 
-Restart your coding assistant, then re-invoke `/i-have-adhd`.
+Restart your coding assistant, then re-invoke `/ritalin`.
 
 ## Credits
 
@@ -107,7 +92,7 @@ Loosely based on *The Adult ADHD Tool Kit* by J. Russell Ramsay and Anthony L. R
 
 ## Contributing
 
-Improvements to the skill, rules, documentation, and translations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for authorship disclosure, labeling, and verification requirements before opening a pull request.
+Improvements to the skill, rules, and documentation are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for authorship disclosure, labeling, and verification requirements before opening a pull request.
 
 ## License
 

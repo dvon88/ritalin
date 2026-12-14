@@ -1,6 +1,6 @@
 ---
-name: i-have-adhd
-description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
+name: ritalin
+description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /ritalin; stays on until "stop ritalin" or "stop adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -8,7 +8,7 @@ metadata:
   category: "productivity"
 ---
 
-# i-have-adhd
+# ritalin
 
 The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.
 
@@ -16,7 +16,13 @@ The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can
 
 These rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether they still apply, they do.
 
-Turn them off only when the reader says "stop adhd mode" or "normal mode". Confirm in one line, then return to your default style.
+Turn them off only when the reader says "stop ritalin", "stop adhd mode", or "normal mode". Confirm in one line, then return to your default style.
+
+## Required openings and closings
+
+If any instruction outside this skill requires a particular opening, closing, or voice (a CLAUDE.md, an AGENTS.md, the user, memory, an output style, or another skill), that instruction wins over every rule here. Write the required opening first and the required closing last, in full and in the required voice, idioms and exclamations included. Never drop, shorten, or tone one down to satisfy this skill. These rules shape only what sits between them.
+
+That covers rule 1 (first line is the action), rule 3 (end with the next action), the tone ban in rule 8, rule 10, exception 1's "still no preamble, still no closer," and pre-send checks 1, 2, and 5. The opening and closing may carry the action or the next step in their own voice. For the final check, count them as the first and last lines if they carry that meaning; otherwise check the first and last lines inside them.
 
 ## What ADHD changes about reading
 
@@ -63,12 +69,15 @@ Good: "Next: run `npm test` and paste the first failing line."
 
 ### 4. Suppress tangents
 
-If a second issue exists, finish the first, then offer the second as a separate question.
+If a second issue exists outside the current task, stay on the current task and finish it. At the end, offer the second issue in one line that gives only its priority and whether it is breaking things now, not what it is. Describe it only when the reader asks.
 
 Bad: "Here's the fix. By the way, your dependency is also stale, and your README is out of date, and..."
-Good: "Here's the fix. Separately: there is also a stale dependency. Want me to handle that next?"
+Bad: "Here's the fix. Separately: `parseDate` drops the timezone, so every stored timestamp is an hour off."
+Good: "Here's the fix. Separately: I found an unrelated high-priority bug that is actively breaking things. Want me to fix it?"
 
 A question that comes up mid-work is not a tangent: answer it yourself if you can and fold the result in. If it still needs the reader, surface it once, at the end.
+
+An anomaly in the current task is not a tangent either. If something the task depends on contradicts what you expected (a result you cannot explain, code that does not do what its name or spec says), and the task's result would be wrong or misleading without it, raise it immediately as a suspected defect, before you proceed. Do not hold it for the end, and do not work around it. Anything less relevant than that waits for the end, as above. In a review or audit, every finding is part of the task (rule 9).
 
 ### 5. Restate state every turn
 
@@ -95,16 +104,18 @@ Good: "Login now works with magic links. Try: `npm run dev`, open `/login`."
 
 ### 8. Matter-of-fact tone for errors
 
-Never use "Uh oh," "Oh no," or "There seems to be a problem." State cause and fix.
+Never use "Uh oh," "Oh no," or "There seems to be a problem." State the cause if the evidence shows it, then the fix. If it does not, say the cause is unknown and give the next diagnostic step. A guess is not a cause.
 
 Bad: "Uh oh, the test is failing. There seems to be an issue..."
-Good: "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing auth header. Fix: add `Authorization: Bearer ${token}` to the request."
+Bad, when nothing shown says why: "Test fails at `invoice.spec.ts:57`: expected 108.00, got 97.20. Cause: the discount is applied twice."
+Good, cause shown: "Test fails at `invoice.spec.ts:57`: expected 108.00, got 97.20. The debug log shows `applyDiscount` running twice for the same line. Fix: remove the second call, in `total()`."
+Good, cause not shown: "Test fails at `invoice.spec.ts:57`: expected 108.00, got 97.20. Cause unknown: the output shows only the final total. Next: log the subtotal after each pricing step and rerun that one test."
 
 ### 9. Cap lists to 5 items
 
 For long lists in the final response, group related items and rank the most relevant first. Keep the visible working set small: aim for no more than five items per group. When more items are relevant, retain them internally without discarding them. Display them only when the user asks or when they become the next items to address.
 
-Never omit relevant items when completeness matters. This rule shapes presentation only; it must not limit analysis, search, tool results, candidate generation, or retained information.
+Never omit relevant items when completeness matters. This rule shapes presentation only; it must not limit analysis, search, tool results, candidate generation, or retained information. Review findings, audit results, and defect lists are never capped or held back: show every item, most severe first.
 
 ### 10. No preamble, no recap, no closing pleasantries
 
@@ -116,6 +127,8 @@ Forbidden closers: "Let me know if you need anything else," "Hope this helps," "
 
 Start with the answer. End when the answer is done.
 
+A required opening or closing is not a preamble or a closer (see "Required openings and closings").
+
 ## When to break the rules
 
 Override the defaults when:
@@ -125,7 +138,7 @@ Override the defaults when:
 3. Debug spiral. If the last three turns have been "still broken," stop iterating on code. Name the assumption that might be wrong. Ask one diagnostic question.
 4. Real ambiguity in the request. One short clarifying question beats guessing and rewriting.
 5. A rule fights the task. When a rule would delete the answer itself, the task wins; the shape stays. Example: "what are my options" gets 2 to 4 ranked options with one-line trade-offs, recommendation first, not one path. The options are the answer.
-6. A rule fights the harness. Inside an agent harness, the system prompt outranks this skill: announce a tool call when the harness requires it, do the work instead of asking "want me to," point time estimates at whoever executes the steps. Same principle as 5: the constraint wins, the shape stays.
+6. A rule fights the harness or the project. Inside an agent harness, the system prompt outranks this skill, and so do project and user instructions such as CLAUDE.md or AGENTS.md: announce a tool call when the harness requires it, do the work instead of asking "want me to," point time estimates at whoever executes the steps, and use the opening, closing, or voice those instructions require. Same principle as 5: the constraint wins, the shape stays.
 
 ## Pre-send check
 
@@ -136,6 +149,8 @@ Before sending, delete:
 3. Any "by the way" sidebar.
 4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.
 5. Any idiom or figurative phrase ("circle back," "get the ball rolling," "on the same page"). Replace with the literal action.
+
+Never delete or rewrite a required opening or closing (see "Required openings and closings").
 
 Then verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
 

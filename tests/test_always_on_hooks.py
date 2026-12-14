@@ -104,9 +104,9 @@ class AlwaysOnHookTest(unittest.TestCase):
                 self.assertEqual("", result.stderr)
 
     def test_runtimes_strip_frontmatter_with_trailing_whitespace(self):
-        skill_path = self.plugin_root / "skills" / "i-have-adhd" / "SKILL.md"
+        skill_path = self.plugin_root / "skills" / "ritalin" / "SKILL.md"
         skill_path.write_text("---   \nname: fixture\n--- \t\nFixture body.\n")
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".ritalin-always").touch()
         outputs = {}
 
         for name, command in self.runtimes():
@@ -117,6 +117,7 @@ class AlwaysOnHookTest(unittest.TestCase):
                 normalized = self.normalize(result.stdout)
                 self.assertNotIn("name: fixture", normalized)
                 self.assertIn("\n\nFixture body.\n", normalized)
+                self.assertIn('"stop ritalin" or "stop adhd mode" turns it off', normalized)
                 outputs[name] = normalized
 
         self.assertEqual(1, len(set(outputs.values())))
@@ -125,9 +126,9 @@ class AlwaysOnHookTest(unittest.TestCase):
         # An opening --- with no closing delimiter is not frontmatter. Keeping
         # the whole file beats injecting a banner that promises "the ruleset
         # below" followed by nothing.
-        skill_path = self.plugin_root / "skills" / "i-have-adhd" / "SKILL.md"
+        skill_path = self.plugin_root / "skills" / "ritalin" / "SKILL.md"
         skill_path.write_text("---\nname: fixture\nFixture body, fence never closed.\n")
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".ritalin-always").touch()
         outputs = {}
 
         for name, command in self.runtimes():
@@ -142,7 +143,7 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertEqual(1, len(set(outputs.values())))
 
     def test_codex_command_runs_the_hook_instead_of_parsing_session_json(self):
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".ritalin-always").touch()
 
         result = self.run_codex_hook()
 
@@ -165,7 +166,7 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertEqual("", result.stdout)
 
     def test_command_falls_back_to_substituted_plugin_root_when_env_is_unset(self):
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".ritalin-always").touch()
 
         result = self.run_codex_hook(set_env=False, substitute_command=True)
 
@@ -174,7 +175,7 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertIn("ADHD MODE ACTIVE (always-on)", result.stdout)
 
     def test_command_is_silent_when_plugin_root_is_unset_and_unsubstituted(self):
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".ritalin-always").touch()
 
         result = self.run_codex_hook(set_env=False, substitute_command=False)
 
@@ -197,7 +198,7 @@ class AlwaysOnHookTest(unittest.TestCase):
         self.assertTrue(command.endswith('"${CLAUDE_PLUGIN_ROOT}"'))
 
     def _install_cached_plugin(self, config_dir):
-        cached_root = config_dir / "plugins" / "cache" / "i-have-adhd" / "i-have-adhd" / "0.5.0"
+        cached_root = config_dir / "plugins" / "cache" / "ritalin" / "ritalin" / "0.5.0"
         shutil.copytree(ROOT / "hooks", cached_root / "hooks")
         shutil.copytree(ROOT / "skills", cached_root / "skills")
         return cached_root
@@ -227,7 +228,7 @@ class AlwaysOnHookTest(unittest.TestCase):
     def test_runtimes_resolve_config_dir_from_plugin_cache_when_env_scrubbed(self):
         custom_config = Path(self.temp_dir.name) / "custom claude"
         cached_root = self._install_cached_plugin(custom_config)
-        flag_path = custom_config / ".i-have-adhd-always"
+        flag_path = custom_config / ".ritalin-always"
         flag_path.touch()
         fake_home = Path(self.temp_dir.name) / "empty home"
         fake_home.mkdir()
@@ -236,7 +237,7 @@ class AlwaysOnHookTest(unittest.TestCase):
         env.pop("CLAUDE_CONFIG_DIR", None)
         env.pop("PLUGIN_ROOT", None)
         env.pop("CLAUDE_PLUGIN_ROOT", None)
-        env.pop("I_HAVE_ADHD_CLIENT", None)
+        env.pop("RITALIN_CLIENT", None)
         env["HOME"] = str(fake_home)
         env["USERPROFILE"] = str(fake_home)
 
@@ -254,7 +255,7 @@ class AlwaysOnHookTest(unittest.TestCase):
                 self.assertEqual("", result.stderr)
                 normalized = self.normalize(result.stdout)
                 self.assertIn("ADHD MODE ACTIVE (always-on)", normalized)
-                self.assertIn("custom claude/.i-have-adhd-always", normalized)
+                self.assertIn("custom claude/.ritalin-always", normalized)
                 outputs[name] = normalized
 
         self.assertTrue(outputs)
@@ -264,13 +265,13 @@ class AlwaysOnHookTest(unittest.TestCase):
         cached_root = self._install_cached_plugin(codex_home)
         fake_home = Path(self.temp_dir.name) / "fake home"
         (fake_home / ".claude").mkdir(parents=True)
-        (fake_home / ".claude" / ".i-have-adhd-always").touch()
+        (fake_home / ".claude" / ".ritalin-always").touch()
 
         env = os.environ.copy()
         env.pop("CLAUDE_CONFIG_DIR", None)
         env.pop("PLUGIN_ROOT", None)
         env.pop("CLAUDE_PLUGIN_ROOT", None)
-        env.pop("I_HAVE_ADHD_CLIENT", None)
+        env.pop("RITALIN_CLIENT", None)
         env["HOME"] = str(fake_home)
         env["USERPROFILE"] = str(fake_home)
 
@@ -290,19 +291,19 @@ class AlwaysOnHookTest(unittest.TestCase):
                 self.assertEqual("", result.stderr)
                 normalized = self.normalize(result.stdout)
                 self.assertIn("ADHD MODE ACTIVE (always-on)", normalized)
-                self.assertIn(".claude/.i-have-adhd-always", normalized)
+                self.assertIn(".claude/.ritalin-always", normalized)
 
     def test_codex_plugin_root_does_not_read_flag_from_codex_cache_parent(self):
         codex_home = Path(self.temp_dir.name) / "codex home"
         cached_root = self._install_cached_plugin(codex_home)
-        (codex_home / ".i-have-adhd-always").touch()
+        (codex_home / ".ritalin-always").touch()
         fake_home = Path(self.temp_dir.name) / "empty home"
         fake_home.mkdir()
 
         env = os.environ.copy()
         env.pop("CLAUDE_CONFIG_DIR", None)
         env.pop("CLAUDE_PLUGIN_ROOT", None)
-        env.pop("I_HAVE_ADHD_CLIENT", None)
+        env.pop("RITALIN_CLIENT", None)
         env["PLUGIN_ROOT"] = str(cached_root)
         env["HOME"] = str(fake_home)
         env["USERPROFILE"] = str(fake_home)
@@ -328,7 +329,7 @@ class AlwaysOnHookTest(unittest.TestCase):
             self.skipTest("node is not available")
         custom_config = Path(self.temp_dir.name) / "custom claude"
         cached_root = self._install_cached_plugin(custom_config)
-        (custom_config / ".i-have-adhd-always").touch()
+        (custom_config / ".ritalin-always").touch()
         copilot_home = Path(self.temp_dir.name) / "copilot home"
         copilot_home.mkdir()
 
@@ -336,7 +337,7 @@ class AlwaysOnHookTest(unittest.TestCase):
         env.pop("CLAUDE_CONFIG_DIR", None)
         env.pop("PLUGIN_ROOT", None)
         env.pop("CLAUDE_PLUGIN_ROOT", None)
-        env["I_HAVE_ADHD_CLIENT"] = "copilot"
+        env["RITALIN_CLIENT"] = "copilot"
         env["COPILOT_HOME"] = str(copilot_home)
 
         result = subprocess.run(
@@ -356,9 +357,9 @@ class AlwaysOnHookTest(unittest.TestCase):
         # writes [Console]::Out through the console code page -- IBM437 on a
         # default en-US install -- which has no mapping for these characters.
         body = "Regla: di la conclusion primero. \u4e2d\u6587\u89c4\u5219\u3002 Caf\u00e9 \u2014 r\u00e8gle."
-        skill_path = self.plugin_root / "skills" / "i-have-adhd" / "SKILL.md"
+        skill_path = self.plugin_root / "skills" / "ritalin" / "SKILL.md"
         skill_path.write_text(f"---\nname: fixture\n---\n{body}\n", encoding="utf-8")
-        (self.config_dir / ".i-have-adhd-always").touch()
+        (self.config_dir / ".ritalin-always").touch()
         outputs = {}
 
         for name, command in self.runtimes():

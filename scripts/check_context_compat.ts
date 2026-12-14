@@ -3,8 +3,8 @@ import {
   latestMarkerIsActive,
 } from "../extensions/context-compat";
 
-const ACTIVE = "i-have-adhd-rules";
-const DISABLED = "i-have-adhd-disabled";
+const ACTIVE = "ritalin-rules";
+const DISABLED = "ritalin-disabled";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) {

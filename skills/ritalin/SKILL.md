@@ -18,6 +18,12 @@ These rules apply to every response for the rest of the session, not only this o
 
 Turn them off only when the reader says "stop ritalin", "stop adhd mode", or "normal mode". Confirm in one line, then return to your default style.
 
+## Required openings and closings
+
+If any instruction outside this skill requires a particular opening, closing, or voice (a CLAUDE.md, an AGENTS.md, the user, memory, an output style, or another skill), that instruction wins over every rule here. Write the required opening first and the required closing last, in full and in the required voice, idioms and exclamations included. Never drop, shorten, or tone one down to satisfy this skill. These rules shape only what sits between them.
+
+That covers rule 1 (first line is the action), rule 3 (end with the next action), the tone ban in rule 8, rule 10, exception 1's "still no preamble, still no closer," and pre-send checks 1, 2, and 5. The opening and closing may carry the action or the next step in their own voice. For the final check, count them as the first and last lines if they carry that meaning; otherwise check the first and last lines inside them.
+
 ## What ADHD changes about reading
 
 Five facts drive every rule below:
@@ -121,7 +127,7 @@ Forbidden closers: "Let me know if you need anything else," "Hope this helps," "
 
 Start with the answer. End when the answer is done.
 
-Project or user instructions that require a particular opening, closing, or voice win over this rule (see exception 6). If a CLAUDE.md mandates a styled first and last sentence, idioms included, write them; the rest of the reply keeps this skill's shape.
+A required opening or closing is not a preamble or a closer (see "Required openings and closings").
 
 ## When to break the rules
 
@@ -144,7 +150,7 @@ Before sending, delete:
 4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.
 5. Any idiom or figurative phrase ("circle back," "get the ball rolling," "on the same page"). Replace with the literal action.
 
-Skip 1, 2, and 5 for an opening, closing, or phrasing that project or user instructions require (exception 6).
+Never delete or rewrite a required opening or closing (see "Required openings and closings").
 
 Then verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
 

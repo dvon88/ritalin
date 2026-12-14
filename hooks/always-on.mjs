@@ -1,7 +1,7 @@
-// SessionStart hook: injects the full i-have-adhd ruleset when the user has
-// opted in by creating a .i-have-adhd-always flag. Claude Code and Codex
+// SessionStart hook: injects the full ritalin ruleset when the user has
+// opted in by creating a .ritalin-always flag. Claude Code and Codex
 // look in $CLAUDE_CONFIG_DIR (default ~/.claude); Copilot sessions (VS Code,
-// Copilot CLI) pass I_HAVE_ADHD_CLIENT=copilot and look in $COPILOT_HOME
+// Copilot CLI) pass RITALIN_CLIENT=copilot and look in $COPILOT_HOME
 // (default ~/.copilot). When CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 strips
 // CLAUDE_CONFIG_DIR in Claude Code, fall back to the parent directory of
 // /plugins/cache/ before ~/.claude. Never blocks session start: any failure
@@ -19,14 +19,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 function resolveFlagPath(scriptDir) {
-  if (process.env.I_HAVE_ADHD_CLIENT === "copilot") {
+  if (process.env.RITALIN_CLIENT === "copilot") {
     const copilotDir =
       process.env.COPILOT_HOME || path.join(os.homedir(), ".copilot");
-    return path.join(copilotDir, ".i-have-adhd-always");
+    return path.join(copilotDir, ".ritalin-always");
   }
 
   if (process.env.CLAUDE_CONFIG_DIR) {
-    return path.join(process.env.CLAUDE_CONFIG_DIR, ".i-have-adhd-always");
+    return path.join(process.env.CLAUDE_CONFIG_DIR, ".ritalin-always");
   }
 
   const isCodexOnly =
@@ -37,13 +37,13 @@ function resolveFlagPath(scriptDir) {
     if (index > 0) {
       const cacheFlag = path.join(
         scriptDir.slice(0, index),
-        ".i-have-adhd-always",
+        ".ritalin-always",
       );
       if (fs.existsSync(cacheFlag)) return cacheFlag;
     }
   }
 
-  return path.join(os.homedir(), ".claude", ".i-have-adhd-always");
+  return path.join(os.homedir(), ".claude", ".ritalin-always");
 }
 
 try {
@@ -54,7 +54,7 @@ try {
   // Only fire when the user has opted in.
   if (!fs.existsSync(flagPath)) process.exit(0);
 
-  const skillPath = path.join(scriptDir, "..", "skills", "i-have-adhd", "SKILL.md");
+  const skillPath = path.join(scriptDir, "..", "skills", "ritalin", "SKILL.md");
   if (!fs.existsSync(skillPath)) process.exit(0);
 
   // Strip a leading YAML frontmatter block (--- ... --- at the very top of file).
@@ -75,7 +75,7 @@ try {
   // sessionStart hook and ignores plain stdout; Claude Code and Codex take the
   // plain text as context.
   process.stdout.write(
-    process.env.I_HAVE_ADHD_CLIENT === "copilot"
+    process.env.RITALIN_CLIENT === "copilot"
       ? `${JSON.stringify({ additionalContext: text })}\n`
       : text,
   );

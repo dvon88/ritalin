@@ -28,7 +28,7 @@ python3 scripts/run_scenario_eval.py run \
   --output /tmp/adhd-baseline.jsonl
 python3 scripts/run_scenario_eval.py run \
   --scenario evals/scenarios/persistence-topic-switch-stop \
-  --condition candidate --condition-skill skills/i-have-adhd/SKILL.md \
+  --condition candidate --condition-skill skills/ritalin/SKILL.md \
   --model <model-id> --trial 1 --budget-usd 1 \
   --output /tmp/adhd-candidate.jsonl
 ```

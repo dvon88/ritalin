@@ -1,11 +1,11 @@
 {
-  "name": "i-have-adhd",
+  "name": "ritalin",
   "interface": {
-    "displayName": "I Have ADHD"
+    "displayName": "Ritalin"
   },
   "plugins": [
     {
-      "name": "i-have-adhd",
+      "name": "ritalin",
       "source": {
         "source": "local",
         "path": "./"

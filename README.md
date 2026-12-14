@@ -1,19 +1,23 @@
 <p align="center">
-  <img src="./logo.png" alt="i-have-adhd" width="140" />
+  <img src="./logo.png" alt="ritalin" width="140" />
 </p>
 <p align="center">
   <strong align="center">ADHD-friendly outputs. No ADHD diagnosis needed!</strong>
 </p>
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ayghri/i-have-adhd?style=flat" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/dvon88/ritalin?style=flat" alt="License"></a>
 </p>
+
+A fork of [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), renamed to `ritalin` so it can be
+installed next to the original. It changes rules 4, 8, 9 and 10 so the skill gives way to project
+instructions about voice, uncertainty and anomalies.
 
 ## Install
 
 Copy/paste into your CLI prompt:
 
 ```text
-Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd, refer to the repo's AGENTS.md for instructions.
+Install the ritalin skill/plugin from https://github.com/dvon88/ritalin, refer to the repo's AGENTS.md for instructions.
 ```
 
 Or 🔗 [check the installation instructions](INSTALL.md).
@@ -55,7 +59,7 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 
 ## The rules
 
-10 rules. Full text in [SKILL.md](./skills/i-have-adhd/SKILL.md).
+10 rules. Full text in [SKILL.md](./skills/ritalin/SKILL.md).
 
 1. Lead with the next action.
 2. Number multi-step tasks.
@@ -70,16 +74,16 @@ A skill for your coding assistant that stops it from burying the answer. Action 
 
 ## Tune it
 
-Fork, edit `skills/i-have-adhd/SKILL.md`, then swap your copy in:
+Fork, edit `skills/ritalin/SKILL.md`, then swap your copy in:
 
 ```bash
-claude plugin uninstall i-have-adhd            # drop the upstream copy first:
-claude plugin marketplace remove i-have-adhd   # fork and upstream share both names
-claude plugin marketplace add <your-username>/i-have-adhd
-claude plugin install i-have-adhd@i-have-adhd
+claude plugin uninstall ritalin            # drop the upstream copy first:
+claude plugin marketplace remove ritalin   # fork and upstream share both names
+claude plugin marketplace add <your-username>/ritalin
+claude plugin install ritalin@ritalin
 ```
 
-Restart your coding assistant, then re-invoke `/i-have-adhd`.
+Restart your coding assistant, then re-invoke `/ritalin`.
 
 ## Credits
 

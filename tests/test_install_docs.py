@@ -13,8 +13,8 @@ class ClaudeCodeUpdateTest(unittest.TestCase):
         # `claude plugin marketplace update` refreshes only the marketplace
         # listing; the installed copy stays at its old version until
         # `claude plugin update` runs, so the docs must never offer the first alone.
-        refresh = "claude plugin marketplace update i-have-adhd"
-        update = "claude plugin update i-have-adhd@i-have-adhd"
+        refresh = "claude plugin marketplace update ritalin"
+        update = "claude plugin update ritalin@ritalin"
         for path in [ROOT / "INSTALL.md"]:
             with self.subTest(file=path.name):
                 text = path.read_text(encoding="utf8")
@@ -38,10 +38,10 @@ class ZedInstallPathTest(unittest.TestCase):
                 self.assertNotIn("~/.config/zed/skills", section)
                 self.assertIn(
                     "mkdir -p ~/.agents/skills\n"
-                    "cp -R i-have-adhd/skills/i-have-adhd ~/.agents/skills/",
+                    "cp -R ritalin/skills/ritalin ~/.agents/skills/",
                     section,
                 )
-                self.assertIn("~/.agents/skills/i-have-adhd", section)
+                self.assertIn("~/.agents/skills/ritalin", section)
 
 
 class GrokInstallPathTest(unittest.TestCase):
@@ -53,14 +53,14 @@ class GrokInstallPathTest(unittest.TestCase):
         self.assertIn("</details>", section)
         section = section.split("</details>", 1)[0]
 
-        self.assertIn("grok plugin install ayghri/i-have-adhd --trust", section)
-        self.assertIn("grok plugin enable i-have-adhd", section)
-        self.assertIn("grok plugin update i-have-adhd", section)
-        self.assertIn("grok plugin uninstall i-have-adhd --confirm", section)
-        self.assertIn("/i-have-adhd", section)
+        self.assertIn("grok plugin install dvon88/ritalin --trust", section)
+        self.assertIn("grok plugin enable ritalin", section)
+        self.assertIn("grok plugin update ritalin", section)
+        self.assertIn("grok plugin uninstall ritalin --confirm", section)
+        self.assertIn("/ritalin", section)
         self.assertIn("~/.grok/AGENTS.md", section)
-        self.assertIn("~/.grok/rules/i-have-adhd.md", section)
-        self.assertNotIn("~/.claude/.i-have-adhd-always", section)
+        self.assertIn("~/.grok/rules/ritalin.md", section)
+        self.assertNotIn("~/.claude/.ritalin-always", section)
 
 
 class AlwaysOnSnippetTest(unittest.TestCase):
@@ -87,13 +87,13 @@ class AlwaysOnSnippetTest(unittest.TestCase):
             self.assertNotIn("9. Cap lists to 5 items.\n", block)
 
     def test_gemini_command_keeps_off_switch(self):
-        text = (ROOT / "skills/i-have-adhd/agents/gemini.toml").read_text(encoding="utf8")
+        text = (ROOT / "skills/ritalin/agents/gemini.toml").read_text(encoding="utf8")
         self.assertIn("stop adhd mode", text)
         self.assertIn("normal mode", text)
 
     def test_gemini_rules_keep_canonical_conditions(self):
-        skill = (ROOT / "skills/i-have-adhd/SKILL.md").read_text(encoding="utf8")
-        command = (ROOT / "skills/i-have-adhd/agents/gemini.toml").read_text(
+        skill = (ROOT / "skills/ritalin/SKILL.md").read_text(encoding="utf8")
+        command = (ROOT / "skills/ritalin/agents/gemini.toml").read_text(
             encoding="utf8"
         )
         for number in (3, 9):
@@ -112,7 +112,7 @@ class AlwaysOnSnippetTest(unittest.TestCase):
 
 class CopilotInstallPathTest(unittest.TestCase):
     def test_copilot_personal_skill_paths(self):
-        command = "npx skills add ayghri/i-have-adhd -a github-copilot -g"
+        command = "npx skills add dvon88/ritalin -a github-copilot -g"
 
         for path in [ROOT / "INSTALL.md"]:
             with self.subTest(file=path.name):

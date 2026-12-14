@@ -1,5 +1,8 @@
 # Evaluation results
 
+> Recorded upstream, at [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) before this fork
+> existed. It measures the original skill text, not the fork's changed rules 4, 8, 9 and 10.
+
 First recorded run of the harness in `scripts/`. Reproduce with the commands in
 [README.md](README.md).
 

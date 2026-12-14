@@ -1,6 +1,6 @@
 # SessionStart hook fallback for Windows PowerShell. Injects the full
-# i-have-adhd ruleset when the user has opted in by creating
-# $CLAUDE_CONFIG_DIR/.i-have-adhd-always (default ~/.claude).
+# ritalin ruleset when the user has opted in by creating
+# $CLAUDE_CONFIG_DIR/.ritalin-always (default ~/.claude).
 # When CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 strips CLAUDE_CONFIG_DIR, checks the
 # parent of \plugins\cache\ before falling back to ~/.claude.
 # Never blocks session start: any failure exits 0.
@@ -8,15 +8,15 @@
 try {
   $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
   if ($env:CLAUDE_CONFIG_DIR) {
-    $flagPath = Join-Path $env:CLAUDE_CONFIG_DIR ".i-have-adhd-always"
+    $flagPath = Join-Path $env:CLAUDE_CONFIG_DIR ".ritalin-always"
   } else {
-    $flagPath = Join-Path (Join-Path ([Environment]::GetFolderPath("UserProfile")) ".claude") ".i-have-adhd-always"
+    $flagPath = Join-Path (Join-Path ([Environment]::GetFolderPath("UserProfile")) ".claude") ".ritalin-always"
     if (-not $env:PLUGIN_ROOT -or $env:CLAUDE_PLUGIN_ROOT) {
       $sep = [System.IO.Path]::DirectorySeparatorChar
       $marker = "${sep}plugins${sep}cache${sep}"
       $index = $scriptDir.IndexOf($marker, [System.StringComparison]::OrdinalIgnoreCase)
       if ($index -gt 0) {
-        $cacheFlag = Join-Path $scriptDir.Substring(0, $index) ".i-have-adhd-always"
+        $cacheFlag = Join-Path $scriptDir.Substring(0, $index) ".ritalin-always"
         if (Test-Path -LiteralPath $cacheFlag -PathType Leaf) {
           $flagPath = $cacheFlag
         }
@@ -28,7 +28,7 @@ try {
     exit 0
   }
 
-  $skillPath = Join-Path $scriptDir "../skills/i-have-adhd/SKILL.md"
+  $skillPath = Join-Path $scriptDir "../skills/ritalin/SKILL.md"
   if (-not (Test-Path -LiteralPath $skillPath -PathType Leaf)) {
     exit 0
   }

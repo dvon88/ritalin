@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COPILOT_DIR = ROOT / "com.github.copilot"
-FLAG_NAME = ".i-have-adhd-always"
+FLAG_NAME = ".ritalin-always"
 
 
 class CopilotManifestTest(unittest.TestCase):
@@ -25,7 +25,7 @@ class CopilotManifestTest(unittest.TestCase):
     def test_plugin_name_is_portable(self):
         manifest = json.loads((ROOT / "plugin.json").read_text())
         name = manifest["name"]
-        self.assertEqual("i-have-adhd", name)
+        self.assertEqual("ritalin", name)
         # Agent Plugins 1.0 constrains names so they can double as directory
         # and identifier: plain lowerscore-free kebab-case, no doubled separators.
         self.assertRegex(name, r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
@@ -62,16 +62,16 @@ class CopilotHookDeclarationTest(unittest.TestCase):
 
     def test_marks_the_session_as_copilot(self):
         (hook,) = self.config["hooks"]["sessionStart"]
-        self.assertEqual("copilot", hook["env"]["I_HAVE_ADHD_CLIENT"])
+        self.assertEqual("copilot", hook["env"]["RITALIN_CLIENT"])
         self.assertIsInstance(hook.get("timeoutSec"), int)
         self.assertLess(hook["timeoutSec"], 60)
 
     def test_provides_the_slash_command_file(self):
-        text = (COPILOT_DIR / "commands" / "i-have-adhd.md").read_text()
+        text = (COPILOT_DIR / "commands" / "ritalin.md").read_text()
         self.assertTrue(text.startswith("---\n"))
         parts = text.split("---\n", 2)
         self.assertIn("description:", parts[1])
-        self.assertIn("i-have-adhd", parts[2])
+        self.assertIn("ritalin", parts[2])
         self.assertIn("stop adhd mode", parts[2])
 
 
@@ -96,9 +96,9 @@ class CopilotAlwaysOnHookTest(unittest.TestCase):
         if node is None:
             self.skipTest("node is not available")
         env = os.environ.copy()
-        env.pop("I_HAVE_ADHD_CLIENT", None)
+        env.pop("RITALIN_CLIENT", None)
         if as_copilot:
-            env["I_HAVE_ADHD_CLIENT"] = "copilot"
+            env["RITALIN_CLIENT"] = "copilot"
         if claude_config_dir is None:
             # Keep the Claude opt-out contract intact for other sessions while
             # pinning every Copilot lookup to throwaway homes.
@@ -161,7 +161,7 @@ class CopilotAlwaysOnHookTest(unittest.TestCase):
         if node is None:
             self.skipTest("node is not available")
         env = os.environ.copy()
-        env.pop("I_HAVE_ADHD_CLIENT", None)
+        env.pop("RITALIN_CLIENT", None)
         env["CLAUDE_CONFIG_DIR"] = str(self.claude_home)
         result = subprocess.run(
             [node, str(self.plugin_root / "hooks" / "always-on.mjs")],
@@ -194,18 +194,18 @@ class CopilotInstallDocsTest(unittest.TestCase):
         self.section = text.split(marker, 1)[1].split("</details>", 1)[0]
 
     def test_documents_vscode_and_cli_install_commands(self):
-        self.assertIn("/plugin install https://github.com/ayghri/i-have-adhd", self.section)
-        self.assertIn("copilot plugin install ayghri/i-have-adhd", self.section)
+        self.assertIn("/plugin install https://github.com/dvon88/ritalin", self.section)
+        self.assertIn("copilot plugin install dvon88/ritalin", self.section)
 
     def test_documents_copilot_scoped_always_on_flag(self):
-        self.assertIn("touch ~/.copilot/.i-have-adhd-always", self.section)
+        self.assertIn("touch ~/.copilot/.ritalin-always", self.section)
         self.assertIn("COPILOT_HOME", self.section)
-        self.assertIn("copilot plugin update i-have-adhd", self.section)
-        self.assertIn("copilot plugin uninstall i-have-adhd", self.section)
+        self.assertIn("copilot plugin update ritalin", self.section)
+        self.assertIn("copilot plugin uninstall ritalin", self.section)
 
     def test_plugin_route_is_listed_before_the_skill_only_fallback(self):
-        plugin_index = self.section.index("/plugin install https://github.com/ayghri/i-have-adhd")
-        skills_index = self.section.index("npx skills add ayghri/i-have-adhd -a github-copilot")
+        plugin_index = self.section.index("/plugin install https://github.com/dvon88/ritalin")
+        skills_index = self.section.index("npx skills add dvon88/ritalin -a github-copilot")
         self.assertLess(plugin_index, skills_index)
 
 

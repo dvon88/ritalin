@@ -163,14 +163,14 @@ def run_codex_session(
         claude_dir = home_dir / ".claude"
         work_dir = root / "work"
         cache_dir = (
-            codex_home / "plugins" / "cache" / "i-have-adhd" / "i-have-adhd" / version
+            codex_home / "plugins" / "cache" / "ritalin" / "ritalin" / version
         )
 
         codex_home.mkdir(parents=True)
         claude_dir.mkdir(parents=True)
         work_dir.mkdir()
         if always_on:
-            (claude_dir / ".i-have-adhd-always").touch()
+            (claude_dir / ".ritalin-always").touch()
 
         stage_plugin_checkout(cache_dir)
         subprocess.run(["git", "init", "-q", str(work_dir)], check=True)
@@ -188,7 +188,7 @@ inherit = "all"
 [projects."{work_dir}"]
 trust_level = "trusted"
 
-[plugins."i-have-adhd@i-have-adhd"]
+[plugins."ritalin@ritalin"]
 enabled = true
 
 [model_providers.local]

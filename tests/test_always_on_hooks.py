@@ -117,6 +117,7 @@ class AlwaysOnHookTest(unittest.TestCase):
                 normalized = self.normalize(result.stdout)
                 self.assertNotIn("name: fixture", normalized)
                 self.assertIn("\n\nFixture body.\n", normalized)
+                self.assertIn('"stop ritalin" or "stop adhd mode" turns it off', normalized)
                 outputs[name] = normalized
 
         self.assertEqual(1, len(set(outputs.values())))

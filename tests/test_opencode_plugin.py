@@ -112,6 +112,7 @@ class OpenCodePluginTest(unittest.TestCase):
         command = json.loads(result.stdout)[0]
         self.assertEqual("ritalin", command["name"])
         self.assertIn("ADHD", command["description"])
+        self.assertIn("stop ritalin", command["template"])
         self.assertIn("stop adhd mode", command["template"])
 
     def test_setup_registers_the_skill(self):
@@ -154,6 +155,7 @@ class OpenCodePluginTest(unittest.TestCase):
         config = json.loads(result.stdout)
         command = config["command"]["ritalin"]
         self.assertIn("ADHD", command["description"])
+        self.assertIn("stop ritalin", command["template"])
         self.assertIn("stop adhd mode", command["template"])
 
     def test_v1_config_hook_registers_the_skills_path(self):

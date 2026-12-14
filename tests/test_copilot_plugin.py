@@ -72,6 +72,7 @@ class CopilotHookDeclarationTest(unittest.TestCase):
         parts = text.split("---\n", 2)
         self.assertIn("description:", parts[1])
         self.assertIn("ritalin", parts[2])
+        self.assertIn("stop ritalin", parts[2])
         self.assertIn("stop adhd mode", parts[2])
 
 

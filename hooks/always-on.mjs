@@ -68,7 +68,7 @@ try {
 
   const text =
     "ADHD MODE ACTIVE (always-on). The ruleset below applies to every response. " +
-    '"stop adhd mode" turns it off for this session; ' +
+    '"stop ritalin" or "stop adhd mode" turns it off for this session; ' +
     `delete ${flagPath} to turn always-on off for good.\n\n${body}\n`;
 
   // Copilot only consumes a JSON object with additionalContext from a

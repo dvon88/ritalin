@@ -78,6 +78,7 @@ class AlwaysOnSnippetTest(unittest.TestCase):
                 blocks = self.rule_blocks(path)
                 self.assertTrue(blocks, "No always-on rule snippets found")
                 for block in blocks:
+                    self.assertIn("stop ritalin", block)
                     self.assertIn("stop adhd mode", block)
                     self.assertIn("normal mode", block)
 
@@ -88,6 +89,7 @@ class AlwaysOnSnippetTest(unittest.TestCase):
 
     def test_gemini_command_keeps_off_switch(self):
         text = (ROOT / "skills/ritalin/agents/gemini.toml").read_text(encoding="utf8")
+        self.assertIn("stop ritalin", text)
         self.assertIn("stop adhd mode", text)
         self.assertIn("normal mode", text)
 

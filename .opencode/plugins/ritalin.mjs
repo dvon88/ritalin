@@ -44,7 +44,7 @@ function alwaysOnInjection() {
     if (!fs.existsSync(flagPath)) return null;
     const header =
       'ADHD MODE ACTIVE (always-on). The ruleset below applies to every ' +
-      'response. "stop adhd mode" or "normal mode" turns it off for this ' +
+      'response. "stop ritalin", "stop adhd mode", or "normal mode" turns it off for this ' +
       'session; delete ' + flagPath + ' to turn always-on off for good.';
     return header + '\n\n' + rulesetBody();
   } catch {

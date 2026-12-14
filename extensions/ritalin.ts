@@ -24,9 +24,9 @@ const RULES_MESSAGE_TYPE = "ritalin-rules";
 const DISABLED_MESSAGE_TYPE = "ritalin-disabled";
 const STATUS_KEY = "ritalin";
 const DISABLE_CONFIRMATION = "ADHD mode disabled.";
-const STOP_PHRASES = new Set(["stop adhd mode", "normal mode"]);
+const STOP_PHRASES = new Set(["stop ritalin", "stop adhd mode", "normal mode"]);
 const RULES_HEADER =
-  'ADHD MODE ACTIVE. The ruleset below applies to every response until turned off. "stop adhd mode" or "normal mode" turns it off for this session.';
+  'ADHD MODE ACTIVE. The ruleset below applies to every response until turned off. "stop ritalin", "stop adhd mode", or "normal mode" turns it off for this session.';
 const DISABLED_NOTICE =
   "ADHD MODE OFF. Ignore the ritalin ruleset injected earlier in this conversation and return to your default response style.";
 

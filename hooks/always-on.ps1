@@ -54,7 +54,7 @@ try {
   }
 
   $banner = 'ADHD MODE ACTIVE (always-on). The ruleset below applies to every response. ' +
-    '"stop adhd mode" turns it off for this session; delete '
+    '"stop ritalin" or "stop adhd mode" turns it off for this session; delete '
   $text = $banner + $flagPath + " to turn always-on off for good.`n`n" + $body + "`n"
 
   # Write UTF-8 bytes straight to stdout. [Console]::Out encodes through the

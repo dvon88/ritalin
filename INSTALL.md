@@ -52,7 +52,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
 
-If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.
+If the reader says "stop ritalin", "stop adhd mode", or "normal mode", return to your default style for the rest of the session.
 ```
 
 </details>
@@ -97,7 +97,7 @@ so use **Disable** when you do not want the skill available. There is no need
 to rely on a `/ritalin` slash command.
 
 The skill instructs the assistant to keep the style for the conversation until
-you say `stop adhd mode` or `normal mode`. That instruction does not change the
+you say `stop ritalin`, `stop adhd mode`, or `normal mode`. That instruction does not change the
 platform toggle; disable the skill and start a new conversation for a fresh
 session without it.
 
@@ -173,7 +173,7 @@ Back to on-demand:
 rm ~/.claude/.ritalin-always
 ```
 
-The hook only fires when the flag file exists, so installing the plugin changes nothing by itself. "stop adhd mode" still turns it off for the current session.
+The hook only fires when the flag file exists, so installing the plugin changes nothing by itself. "stop ritalin" or "stop adhd mode" still turns it off for the current session.
 
 </details>
 
@@ -276,7 +276,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
 
-If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.
+If the reader says "stop ritalin", "stop adhd mode", or "normal mode", return to your default style for the rest of the session.
 ```
 
 </details>
@@ -341,7 +341,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
 
-If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.
+If the reader says "stop ritalin", "stop adhd mode", or "normal mode", return to your default style for the rest of the session.
 ```
 
 </details>
@@ -467,7 +467,7 @@ Turn it back off:
 rm ~/.copilot/.ritalin-always
 ```
 
-`"stop adhd mode"` still turns it off for the current session.
+`"stop ritalin"` or `"stop adhd mode"` still turns it off for the current session.
 
 ### Skill-only install
 
@@ -510,7 +510,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
 
-If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.
+If the reader says "stop ritalin", "stop adhd mode", or "normal mode", return to your default style for the rest of the session.
 ```
 
 </details>
@@ -583,7 +583,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
 
-If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.
+If the reader says "stop ritalin", "stop adhd mode", or "normal mode", return to your default style for the rest of the session.
 ```
 
 </details>
@@ -641,7 +641,7 @@ cp -R ~/ritalin/skills/ritalin .kiro/skills/
 
 ### Verify
 
-Start a Kiro session and type `/ritalin`. The ruleset applies for the rest of that session. Say "stop adhd mode" or "normal mode" to turn it off.
+Start a Kiro session and type `/ritalin`. The ruleset applies for the rest of that session. Say "stop ritalin", "stop adhd mode", or "normal mode" to turn it off.
 
 ### Update
 
@@ -687,7 +687,7 @@ EOF
 
 For an existing V1 installation, keep the `plugin` entry in `opencode.json`. If switching to the loader above, remove that entry.
 
-Start a new session and type `/ritalin`. The rules apply until you say `stop adhd mode` or `normal mode`.
+Start a new session and type `/ritalin`. The rules apply until you say `stop ritalin`, `stop adhd mode`, or `normal mode`.
 
 #### Skill and command only (without always-on)
 
@@ -727,7 +727,7 @@ Requires the plugin. The flag adds the complete ruleset to the system prompt on 
 touch ~/.config/opencode/.ritalin-always
 ```
 
-`stop adhd mode` or `normal mode` asks the agent to return to its normal style for the current session. Delete the flag to stop automatic injection:
+`stop ritalin`, `stop adhd mode`, or `normal mode` asks the agent to return to its normal style for the current session. Delete the flag to stop automatic injection:
 
 ```bash
 rm ~/.config/opencode/.ritalin-always
@@ -759,7 +759,7 @@ The footer shows `● ADHD ON` while the mode is active. Run the command again t
 ```text
 /ritalin on
 /ritalin off
-stop adhd mode
+stop ritalin
 ```
 
 Like the Claude Code hook, the extension adds the ruleset to the conversation once instead of rewriting the system prompt on every request, and adds it again after compaction drops it.
@@ -964,7 +964,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
 
-If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.
+If the reader says "stop ritalin", "stop adhd mode", or "normal mode", return to your default style for the rest of the session.
 ```
 
 </details>
@@ -1036,7 +1036,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
 
-If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.
+If the reader says "stop ritalin", "stop adhd mode", or "normal mode", return to your default style for the rest of the session.
 ```
 </details>
 
@@ -1044,7 +1044,7 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
 ## How activation works
 
 1. **Installed, not invoked.** In Claude Code, Qwen Code, Codex, and Grok, nothing happens until you invoke the skill explicitly. Claude Code, Qwen Code, and Grok honor `disable-model-invocation: true` in `SKILL.md`; Codex honors `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Other harnesses may load every skill's description at startup and activate the skill themselves.
-2. **You invoke it explicitly.** Type `/ritalin` in Claude Code, Qwen Code, or Grok, or `$ritalin` in Codex. Rules stay on for that session. "stop adhd mode" or "normal mode" turns them off.
+2. **You invoke it explicitly.** Type `/ritalin` in Claude Code, Qwen Code, or Grok, or `$ritalin` in Codex. Rules stay on for that session. "stop ritalin", "stop adhd mode", or "normal mode" turns them off.
 3. **You touch `~/.claude/.ritalin-always`** (Claude Code). A `SessionStart` hook loads the full ruleset from message one, every session.
 4. **You add the always-on snippet above** (Grok, Codex, and other harnesses). Grok reads `~/.grok/AGENTS.md` and `~/.grok/rules/*.md`. Keeps the core rules in your agent's persistent context.
 

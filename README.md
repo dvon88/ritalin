@@ -9,8 +9,9 @@
 </p>
 
 A fork of [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), renamed to `ritalin` so it can be
-installed next to the original. It changes rules 4, 8, 9 and 10 so the skill gives way to project
-instructions about voice, uncertainty and anomalies.
+installed next to the original. It changes four rules: 4 (stay on task; interrupt only for an anomaly in the
+current task), 8 (no cause without evidence), 9 (findings are never capped) and 10. It
+never overrides an opening, closing or voice that other instructions require.
 
 ## Install
 

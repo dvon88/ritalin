@@ -100,9 +100,9 @@ Good: "Login now works with magic links. Try: `npm run dev`, open `/login`."
 Never use "Uh oh," "Oh no," or "There seems to be a problem." State the cause if the evidence shows it, then the fix. If it does not, say the cause is unknown and give the next diagnostic step. A guess is not a cause.
 
 Bad: "Uh oh, the test is failing. There seems to be an issue..."
-Bad, when nothing shown names the header: "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing auth header."
-Good, cause shown: "Test fails at `auth.spec.ts:42`: expected 200, got 401. The request log shows no `Authorization` header. Fix: add `Authorization: Bearer ${token}` to the request."
-Good, cause not shown: "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause unknown: the output does not say which check rejected it. Next: rerun with `DEBUG=auth npm test -- auth.spec.ts` and read the 401 body."
+Bad, when nothing shown says why: "Test fails at `invoice.spec.ts:57`: expected 108.00, got 97.20. Cause: the discount is applied twice."
+Good, cause shown: "Test fails at `invoice.spec.ts:57`: expected 108.00, got 97.20. The debug log shows `applyDiscount` running twice for the same line. Fix: remove the second call, in `total()`."
+Good, cause not shown: "Test fails at `invoice.spec.ts:57`: expected 108.00, got 97.20. Cause unknown: the output shows only the final total. Next: log the subtotal after each pricing step and rerun that one test."
 
 ### 9. Cap lists to 5 items
 
